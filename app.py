@@ -10,6 +10,11 @@ def home():
 def pagina_cadastro():
     return render_template("cadastro.html")
 
+@app.route("/lista")
+def pagina_lista():
+    return render_template("lista.html")
+
+
 from flask import request
 
 import mysql.connector

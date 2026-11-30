@@ -5,7 +5,7 @@
 <h2>Gigantes Torcedores</h2>
 <p>Confira os torcedores cadastrados em nosso banco de dados!</p>
 
-<table class="tabela">
+<table border="1">
     <thead>
         <tr>
             <th>Nome</th>
@@ -15,12 +15,17 @@
     </thead>
 
     <tbody>
+        {% for c in cadastros %}
         <tr>
-            <td>João Silva</td>
-            <td>17</td>
-            <td>São José dos Campos</td>
+            <td>{{ c.nome }}</td>
+            <td>{{ c.idade }}</td>
+            <td>{{ c.cidade }}</td>
         </tr>
+        {% endfor %}
     </tbody>
 </table>
+
+<br>
+<a href="/">Voltar para o cadastro</a>
 
 {% endblock %}

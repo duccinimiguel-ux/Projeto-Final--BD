@@ -11,8 +11,18 @@ def pagina_cadastro():
     return render_template("cadastro.html")
 
 @app.route("/lista")
-def pagina_lista():
-    return render_template("lista.html")
+def listar_cadastros():
+    conexao = conectar_db()
+    cursor = conexao.cursor(dictionary=True) # dictionary=True facilita para pegar os dados como dicionários no HTML
+    
+    cursor.execute("SELECT id_cad, nome, idade, cidade FROM tb_cadastro")
+    registros = cursor.fetchall()
+    
+    cursor.close()
+    conexao.close()
+    
+    # Passa a lista 'registros' para a página lista.html
+    return render_template("lista.html", cadastros=registros)
 
 
 from flask import request

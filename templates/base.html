@@ -9,11 +9,12 @@
 
     <header>
        <h1>Vasco Da Gama</h1>
-       <nav>
-        <a href="index.html">Início</a>
-        <a href="cadastro.html">Seja um Gigante!</a>
-        <a href="lista.html">Gigantes Torcedores</a>
-       </nav>
+        <nav>
+            <a href="{{ url_for('home') }}">Início</a>
+            <a href="{{ url_for('pagina_cadastro') }}">Seja um Gigante!</a>
+            <a href="{{ url_for('pagina_lista') }}">Gigantes Torcedores</a>
+        </nav>
+       
     </header>
 
     <main>

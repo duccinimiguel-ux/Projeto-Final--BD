@@ -1,10 +1,16 @@
-from flask import Flask
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
 @app.route("/")
-def hello_world():
-    return "<p>Hello, World!</p>"
+def home():
+    return render_template("index.html")
+
+@app.route("/cadastro")
+def pagina_cadastro():
+    return render_template("cadastro.html")
+
+from flask import request
 
 import mysql.connector
 
@@ -16,7 +22,7 @@ def conectar_db():
         database="bd_cadastro"
     )
 
-from flask import request
+
 
 @app.route("/cadastrar", methods=["POST"])
 def cadastrar():
@@ -24,7 +30,8 @@ def cadastrar():
     nome = request.form["nome"]
     idade = request.form["idade"]
     cidade = request.form["cidade"]
-    
+
+
     # Conecta ao banco e insere os dados
     conexao = conectar_db()
     cursor = conexao.cursor()
@@ -38,4 +45,4 @@ def cadastrar():
     cursor.close()
     conexao.close()
     
-    return "Cadastro realizado com sucesso!"
+    return redirect(url_for("pagina_cadastro"))

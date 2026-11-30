@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <title>Club de Regatas Vasco da Gama</title>
+</head>
+<body>
+
+    <header>
+       <h1>Vasco Da Gama</h1>
+       <nav>
+        <a href="index.html">Início</a>
+        <a href="cadastro.html">Seja um Gigante!</a>
+        <a href="lista.html">Gigantes Torcedores</a>
+       </nav>
+    </header>
+
+    <main>
+    {% block conteudo %}
+    
+    {% endblock %}
+    </main>
+
+</body>
+</html>

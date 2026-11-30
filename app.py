@@ -1,6 +1,7 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, flash
 
 app = Flask(__name__)
+app.secret_key = "chaves/chapolin"
 
 @app.route("/")
 def home():
@@ -59,5 +60,7 @@ def cadastrar():
     
     cursor.close()
     conexao.close()
+
+    flash("Cadastro realizado com sucesso")
     
     return redirect(url_for("pagina_cadastro"))

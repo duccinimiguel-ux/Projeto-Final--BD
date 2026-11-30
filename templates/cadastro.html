@@ -2,8 +2,21 @@
 
 {% block conteudo %}
 
-<form class="formulario" action="{{ url_for('cadastrar') }}" method="POST"></form>
+<h2>Cadastro de Torcedores</h2>
 
+<!-- Bloco para exibir as mensagens flash -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages%}
+            <div class="alert alert-{{ category }}" style="background-color: #d4edda; color: #155724; padding: 10px; margin-bottom: 15px; border-radius: 5px;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<form class="formulario" action="{{ url_for('cadastrar') }}" method="POST">
+    <!-- seus campos do formulário ... -->
     <label for="nome">Nome completo:</label>
     <input type="text" id="nome" name="nome" required placeholder="Digite seu nome...">
 
@@ -11,10 +24,9 @@
     <input type="number" id="idade" name="idade" min="1" placeholder="Digite sua idade...">
 
     <label for="cidade">Cidade onde mora:</label>
-    <input type="text" id="cidade" name="cidade" autocomplete="address-level2" placeholder="Digite sua cidade...">
+    <input type="text" id="cidade" name="cidade" placeholder="Digite sua cidade...">
 
     <button type="submit">Cadastrar</button>
-
 </form>
 
 {% endblock %}

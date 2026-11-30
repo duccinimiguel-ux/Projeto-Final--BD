@@ -2,16 +2,16 @@
 
 {% block conteudo %}
 
-<form action="/cadastrar" method="POST">
+<form class="formulario" action="/cadastrar" method="POST">
 
     <label for="nome">Nome completo:</label>
-    <input type="text" id="nome" name="nome" placeholder="Digite seu nome...">
+    <input type="text" id="nome" name="nome" required placeholder="Digite seu nome...">
 
-    <label for="idade">Idade</label>
-    <input type="number" id="idade" name="idade" placeholder="Digite sua idade...">
+    <label for="idade">Idade:</label>
+    <input type="number" id="idade" name="idade" min="1" placeholder="Digite sua idade...">
 
-    <label for="cidade">Cidade aonde mora:</label>
-    <input type="text" id="cidade" name="cidade" placeholder="Digite sua cidade...">
+    <label for="cidade">Cidade onde mora:</label>
+    <input type="text" id="cidade" name="cidade" autocomplete="address-level2" placeholder="Digite sua cidade...">
 
     <button type="submit">Cadastrar</button>
 

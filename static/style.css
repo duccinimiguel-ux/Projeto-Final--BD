@@ -15,6 +15,7 @@ header a {
 text-decoration: none;
 margin: 10px;
 font-weight: bold;
+color: #ffffff;
 }
 
 header a:hover {
@@ -46,4 +47,39 @@ background-color: #111;
 
 .centralizar {
 text-align: center;
+}
+
+.formulario {
+background-color: #ffffff;
+padding: 25px;
+border-radius: 10px;
+max-width: 450px;
+margin: 30px auto;
+}
+
+.formulario input {
+width: 100%;
+padding: 10px;
+margin: 8px 0 15px;
+border: 1px solid #ccc;
+border-radius: 6px;
+box-sizing: border-box;
+}
+
+.formulario label {
+display: block;
+font-weight: bold;
+margin-bottom: 5px;
+color: #222;
+}
+
+.formulario button {
+width: 100%;
+background-color: #C62828;
+color: #ffffff;
+transition: background-color 0.3s;
+}
+
+.formulario button:hover {
+background-color: #111;
 }

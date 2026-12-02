@@ -5,7 +5,7 @@
 <h2>Gigantes Torcedores</h2>
 <p>Confira os torcedores cadastrados em nosso banco de dados!</p>
 
-<table border="1">
+<table class="tabela-cadastros">
     <thead>
         <tr>
             <th>Nome</th>
@@ -26,6 +26,6 @@
 </table>
 
 <br>
-<a href="/">Voltar para o cadastro</a>
+<a class="botao" href="{{ url_for('pagina_cadastro') }}">Voltar ao cadastro</a>
 
 {% endblock %}
